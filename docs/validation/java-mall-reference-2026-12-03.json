@@ -1,0 +1,58 @@
+{
+  "checkedDate": "2026-12-03",
+  "decision": "Use Yudao mall business design as the primary reference for an in-repository Java commerce module",
+  "backend": {
+    "repository": "YunaiV/ruoyi-vue-pro",
+    "branch": "master-jdk17",
+    "commit": "2601c832abc997d86879f6901dcaaadd0aa65810",
+    "license": "MIT",
+    "archived": false,
+    "reviewedSourceFiles": [
+      "LICENSE",
+      "pom.xml",
+      "yudao-module-mall/yudao-module-product/src/main/java/cn/iocoder/yudao/module/product/service/sku/ProductSkuServiceImpl.java",
+      "yudao-module-mall/yudao-module-trade-api/src/main/java/cn/iocoder/yudao/module/trade/enums/order/TradeOrderStatusEnum.java",
+      "yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/dataobject/order/TradeOrderDO.java",
+      "yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/dataobject/order/TradeOrderItemDO.java",
+      "yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/aftersale/AfterSaleServiceImpl.java",
+      "yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/order/TradeOrderUpdateServiceImpl.java",
+      "yudao-module-pay/src/main/java/cn/iocoder/yudao/module/pay/service/notify/PayNotifyServiceImpl.java",
+      "yudao-module-pay/src/main/java/cn/iocoder/yudao/module/pay/service/order/PayOrderServiceImpl.java",
+      "yudao-module-pay/src/main/java/cn/iocoder/yudao/module/pay/service/refund/PayRefundServiceImpl.java"
+    ]
+  },
+  "frontend": {
+    "repository": "yudaocode/yudao-ui-admin-vue3",
+    "branch": "master",
+    "commit": "09932226b1a2350dabbbad4b2e9ea52855a1d86d",
+    "license": "MIT",
+    "review": "README ecosystem mapping and complete repository tree; individual page implementations not reviewed"
+  },
+  "alternatives": [
+    {
+      "repository": "macrozheng/mall",
+      "commit": "dcaa93b3150352e5044708d7211b5bed0af4509f",
+      "license": "Apache-2.0",
+      "review": "README, repository tree and metadata; business implementations not audited in depth"
+    },
+    {
+      "repository": "newbee-ltd/newbee-mall",
+      "commit": "a069069b07027613bf0e7f571736be86f431faee",
+      "license": "GPL-3.0",
+      "review": "README, repository tree and metadata; business implementations not audited in depth"
+    }
+  ],
+  "observedGaps": [
+    "Mall/member/pay modules commented out in root POM",
+    "Aftersale eligibility code has an unimplemented expiry TODO",
+    "Reference DELIVERED means shipped; local DELIVERED means received",
+    "Reference buyer refund amount input will not replace local server-generated quotes"
+  ],
+  "scope": {
+    "referenceProjectExecuted": false,
+    "sourceCopiedIntoBusinessCode": false,
+    "mallImplementationAdded": false,
+    "paidModelCalls": false
+  },
+  "designDocument": "docs/JAVA_MALL_REFERENCE_DESIGN.md"
+}

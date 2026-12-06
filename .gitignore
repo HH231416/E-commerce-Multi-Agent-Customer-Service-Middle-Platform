@@ -32,10 +32,19 @@ frontend/.vite/
 # 本地数据库、索引、日志与运行产物
 data/*.db
 data/rag_faiss/
+data/documents/
+data/sandbox-access.txt
 *.log
 .runtime/
 tmp_*
 3.9.1
+
+# Java 中台构建与本地沙箱
+backend/target/
+backend/data/
+deploy/data/
+frontend/playwright-report/
+frontend/test-results/
 
 # IDE 与本地 AI 助手配置
 .cursor/

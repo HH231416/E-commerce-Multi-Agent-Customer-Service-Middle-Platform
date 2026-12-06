@@ -1,25 +1,28 @@
 <template>
-  <div class="app-root">
-    <div v-if="outdated" class="update-bar" role="status">
-      <span>工作台已发布新版本</span>
-      <button type="button" @click="reload">立即刷新</button>
-    </div>
+  <el-config-provider :locale="zhCn">
+    <div class="app-root">
+      <div v-if="outdated" class="update-bar" role="status">
+        <span>工作台已发布新版本</span>
+        <button type="button" @click="reload">立即刷新</button>
+      </div>
 
-    <ErrorBoundary>
-      <RouterView v-slot="{ Component }">
-        <Transition name="fade" mode="out-in">
-          <component :is="Component" />
-        </Transition>
-      </RouterView>
-    </ErrorBoundary>
-  </div>
+      <ErrorBoundary>
+        <RouterView v-slot="{ Component }">
+          <Transition name="fade" mode="out-in">
+            <component :is="Component" />
+          </Transition>
+        </RouterView>
+      </ErrorBoundary>
+    </div>
+  </el-config-provider>
 </template>
 
 <script setup lang="ts">
-import ErrorBoundary from './components/ErrorBoundary.vue'
-import { useVersionCheck } from './composables/useVersionCheck'
+import ErrorBoundary from "./components/ErrorBoundary.vue";
+import zhCn from "element-plus/es/locale/lang/zh-cn";
+import { useVersionCheck } from "./composables/useVersionCheck";
 
-const { outdated, reload } = useVersionCheck()
+const { outdated, reload } = useVersionCheck();
 </script>
 
 <style>

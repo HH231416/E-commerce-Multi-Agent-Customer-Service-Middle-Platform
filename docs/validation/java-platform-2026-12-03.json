@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-03",
+  "scope": "Java Vue production-capability implementation and isolated local verification",
+  "backend": {
+    "tests": 42,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "package": "passed",
+    "postgresqlBusinessTests": 14,
+    "postgresqlItemAftersaleTests": 7,
+    "httpCommerceContractTests": 7,
+    "rerankProtocolTests": 3,
+    "modelProtocolAndMilvusTests": 5,
+    "recoveryConcurrencyCancellationTests": 3,
+    "answerGuardTests": 2,
+    "redisSessionTests": 1,
+    "evidence": "backend/target/surefire-reports/",
+    "note": "PostgreSQL 16, Redis 7.4, Milvus 2.6.3 are actual local containers; chat, embedding and rerank responses are local protocol fixtures. Other suites use isolated H2."
+  },
+  "frontend": {
+    "unitTests": 18,
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "browser": "Microsoft Edge headless via Nginx, Java, PostgreSQL and Redis Compose",
+    "flows": [
+      {"file":"frontend/e2e/item-aftersale.spec.ts","status":"passed","seconds":28.7,"scope":"item selection, 9966 minor partial refund, exchange return, replacement, shipment and buyer receipt; serviced quantity 3 and no reserved quantity"},
+      {"file":"frontend/e2e/platform.spec.ts","status":"passed","seconds":19.0,"scope":"buyer/support/admin, query, feedback, handoff, attachment, draft, review, simulated financial outcome, knowledge build and activation, shop switching"}
+    ],
+    "note": "Final flows passed in separate invocations. Earlier failed runs are excluded, not counted as passes. Generated traces and HTML reports are overwritten per invocation."
+  },
+  "evaluationTool": {
+    "tests":5,
+    "fixedCases":8,
+    "defaultMode":"DRY_RUN",
+    "executionProtocol":"local fixture tested, including unknown usage stop",
+    "paidProviderCallsExecuted":false,
+    "modelQualityScore":null,
+    "humanQualityAcceptance":"not performed"
+  },
+  "deployment": {
+    "backendSourceDockerBuild":"passed",
+    "frontendSourceDockerBuild":"passed",
+    "compose":"passed",
+    "entry":"http://127.0.0.1:15175",
+    "backendImage":"sha256:c78fdf7e61f5cc7688b59c1bdd4d501430c87013819beeabf60888bc08d3cf54",
+    "frontendImage":"sha256:4057af6c4db5c5c34d232e702845c7c7aa1c242ebe39c32adb78914aae07decd",
+    "note":"Initial BuildKit Maven cache seeded from local Maven repository; official Dockerfile build subsequently passed. No cold-network build duration claim.",
+    "health":"UP",
+    "mode":"local commerce sandbox, model disabled"
+  },
+  "databaseRestore": {
+    "status":"passed",
+    "successfulMigrations":6,
+    "accounts":6,
+    "orderItems":5,
+    "scope":"pg_dump custom format restored into a separate local database",
+    "fullCrossStorageRecovery":false
+  },
+  "referenceProject": {
+    "path":"D:/xm/agent-serve-master/agent-serve-master",
+    "access":"read only",
+    "sourceCopied":false,
+    "findings":"docs/AGENTSERVE_REFERENCE_REVIEW.md"
+  },
+  "externalAcceptance": {
+    "merchantPlatformSelected":false,
+    "realOrderRefundLogisticsIntegration":false,
+    "realModelSemanticEvaluation":false,
+    "productionPilotDeployment":false,
+    "requiredInputs":["merchant platform and authorized test interfaces","buyer identity binding","callback domain and credentials","production deployment target"],
+    "paidEvaluationPolicy":"tool implemented; do not execute paid calls per user instruction"
+  }
+}

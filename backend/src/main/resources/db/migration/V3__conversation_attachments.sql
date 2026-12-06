@@ -1,0 +1,2 @@
+create table conversation_attachment(id varchar(60) primary key,tenant_id varchar(60) not null,shop_id varchar(60) not null,conversation_id varchar(60) not null references conversation(id),actor_id varchar(60) not null,original_name varchar(200) not null,media_type varchar(80) not null,size_bytes bigint not null,storage_key varchar(100) not null,created_at bigint not null);
+create index idx_attachment_conversation on conversation_attachment(conversation_id,created_at);

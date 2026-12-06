@@ -1,0 +1,20 @@
+services:
+  milvus:
+    image: milvusdb/milvus:v2.6.3
+    command: [milvus, run, standalone]
+    environment:
+      ETCD_USE_EMBED: 'true'
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      COMMON_STORAGETYPE: local
+      DEPLOY_MODE: STANDALONE
+    security_opt:
+      - seccomp:unconfined
+    volumes:
+      - milvus_data:/var/lib/milvus
+    healthcheck:
+      test: [CMD, curl, -f, http://localhost:9091/healthz]
+      interval: 10s
+      retries: 20
+    restart: unless-stopped
+volumes:
+  milvus_data:

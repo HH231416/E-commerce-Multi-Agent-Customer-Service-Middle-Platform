@@ -1,0 +1,10 @@
+create table order_item(id varchar(100) primary key,order_id varchar(60) not null references shop_order(id),product_id varchar(60) not null,quantity integer not null check(quantity>0),paid_minor bigint not null check(paid_minor>=0),refunded_minor bigint not null default 0,reserved_minor bigint not null default 0,serviced_quantity integer not null default 0,reserved_quantity integer not null default 0,check(refunded_minor+reserved_minor<=paid_minor),check(serviced_quantity+reserved_quantity<=quantity));
+insert into order_item(id,order_id,product_id,quantity,paid_minor,refunded_minor,reserved_minor) select id||'-1',id,product_id,1,paid_minor,refunded_minor,reserved_minor from shop_order;
+alter table aftersale_draft add column items_json text not null default '[]';
+alter table aftersale_draft add column quote_id varchar(100);
+alter table aftersale_case add column items_json text not null default '[]';
+alter table action_command add column lease_until bigint not null default 0;
+alter table action_command add column lease_token varchar(60);
+alter table action_command add column currency varchar(10) not null default 'CNY';
+alter table action_command add column quote_id varchar(100);
+create table replacement_delivery(id varchar(60) primary key,case_id varchar(60) not null unique references aftersale_case(id),tenant_id varchar(60) not null,shop_id varchar(60) not null,operation varchar(30) not null,status varchar(30) not null,carrier varchar(100),tracking_no varchar(120),external_event_id varchar(120),version integer not null default 1,created_at bigint not null,updated_at bigint not null);

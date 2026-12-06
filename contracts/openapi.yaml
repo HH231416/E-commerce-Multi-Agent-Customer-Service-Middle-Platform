@@ -1,0 +1,5022 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "电商多智能体客服中台",
+    "version": "2.0.0",
+    "description": "已实现路由清单。使用 HttpOnly 会话 Cookie；POST 必须携带 /auth/csrf 返回的 X-CSRF-TOKEN。交易回调使用原始请求体 HMAC-SHA256 签名。金额单位为分，时间单位为 Unix 毫秒。"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080"
+    }
+  ],
+  "security": [
+    {
+      "sessionCookie": []
+    }
+  ],
+  "paths": {
+    "/api/v1/aftersales/{id}/ship": {
+      "post": {
+        "operationId": "AftersaleController_post_api_v1_aftersales_id_ship",
+        "tags": [
+          "aftersale"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "carrier": {
+                    "type": "string"
+                  },
+                  "trackingNo": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/aftersales/{id}/received": {
+      "post": {
+        "operationId": "AftersaleController_post_api_v1_aftersales_id_received",
+        "tags": [
+          "aftersale"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/orders/{id}/eligibility": {
+      "get": {
+        "operationId": "AftersaleController_get_api_v1_orders_id_eligibility",
+        "tags": [
+          "aftersale"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/aftersale-drafts": {
+      "post": {
+        "operationId": "AftersaleController_post_api_v1_aftersale_drafts",
+        "tags": [
+          "aftersale"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "conversationId": {
+                    "type": "string"
+                  },
+                  "orderId": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "requestKey": {
+                    "type": "string"
+                  },
+                  "operation": {
+                    "type": "string"
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "itemId",
+                        "quantity"
+                      ],
+                      "properties": {
+                        "itemId": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/aftersale-drafts/{id}": {
+      "get": {
+        "operationId": "AftersaleController_get_api_v1_aftersale_drafts_id",
+        "tags": [
+          "aftersale"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/aftersale-drafts/{id}/confirm": {
+      "post": {
+        "operationId": "AftersaleController_post_api_v1_aftersale_drafts_id_confirm",
+        "tags": [
+          "aftersale"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer"
+                  },
+                  "idempotencyKey": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/aftersales": {
+      "get": {
+        "operationId": "AftersaleController_get_api_v1_aftersales",
+        "tags": [
+          "aftersale"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/aftersales/{id}": {
+      "get": {
+        "operationId": "AftersaleController_get_api_v1_aftersales_id",
+        "tags": [
+          "aftersale"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/aftersales/{id}/reviews": {
+      "post": {
+        "operationId": "AftersaleController_post_api_v1_aftersales_id_reviews",
+        "tags": [
+          "aftersale"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "approved": {
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/aftersales/{id}/receive-return": {
+      "post": {
+        "operationId": "AftersaleController_post_api_v1_aftersales_id_receive_return",
+        "tags": [
+          "aftersale"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/aftersales/commands/{id}/reconcile": {
+      "post": {
+        "operationId": "AftersaleController_post_api_v1_aftersales_commands_id_reconcile",
+        "tags": [
+          "aftersale"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integrations/callback": {
+      "post": {
+        "operationId": "AftersaleController_post_api_v1_integrations_callback",
+        "tags": [
+          "aftersale"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "callbackSignature": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "eventId",
+                  "commandId",
+                  "status",
+                  "amountMinor",
+                  "externalId",
+                  "occurredAt"
+                ],
+                "properties": {
+                  "eventId": {
+                    "type": "string"
+                  },
+                  "commandId": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "amountMinor": {
+                    "type": "integer"
+                  },
+                  "externalId": {
+                    "type": "string"
+                  },
+                  "occurredAt": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/evaluations/contracts": {
+      "post": {
+        "operationId": "ContractEvaluationController_post_api_v1_evaluations_contracts",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/evaluations": {
+      "get": {
+        "operationId": "ContractEvaluationController_get_api_v1_evaluations",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/evaluations/{id}": {
+      "get": {
+        "operationId": "ContractEvaluationController_get_api_v1_evaluations_id",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/runs/{id}": {
+      "get": {
+        "operationId": "RunController_get_api_v1_runs_id",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/runs/{id}/cancel": {
+      "post": {
+        "operationId": "RunController_post_api_v1_runs_id_cancel",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/runs/{id}/events": {
+      "get": {
+        "operationId": "RunController_get_api_v1_runs_id_events",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/runs/{id}/feedback": {
+      "post": {
+        "operationId": "RunController_post_api_v1_runs_id_feedback",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "helpful": {
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mall/products": {
+      "get": {
+        "operationId": "MallController_get_api_v1_mall_products",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      },
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_products",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "categoryId": {
+                    "type": "string"
+                  },
+                  "skus": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "specifications",
+                        "priceMinor",
+                        "stock"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "specifications": {
+                          "type": "string"
+                        },
+                        "priceMinor": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "stock": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "name",
+                  "description",
+                  "skus"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mall/categories": {
+      "get": {
+        "operationId": "MallController_get_api_v1_mall_categories",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      },
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_categories",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mall/products/{id}/status": {
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_products_id_status",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "status",
+                  "version"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mall/skus/{id}": {
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_skus_id",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "priceMinor": {
+                    "type": "integer"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "priceMinor",
+                  "status",
+                  "version"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mall/skus/{id}/stock": {
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_skus_id_stock",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "delta": {
+                    "type": "integer"
+                  },
+                  "requestKey": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "delta",
+                  "requestKey"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mall/inventory/ledger": {
+      "get": {
+        "operationId": "MallController_get_api_v1_mall_inventory_ledger",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/mall/addresses": {
+      "get": {
+        "operationId": "MallController_get_api_v1_mall_addresses",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      },
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_addresses",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "recipient": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "region": {
+                    "type": "string"
+                  },
+                  "street": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "recipient",
+                  "phone",
+                  "region",
+                  "street"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mall/addresses/{id}": {
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_addresses_id",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "recipient": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "region": {
+                    "type": "string"
+                  },
+                  "street": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "recipient",
+                  "phone",
+                  "region",
+                  "street"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "MallController_delete_api_v1_mall_addresses_id",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/mall/cart": {
+      "get": {
+        "operationId": "MallController_get_api_v1_mall_cart",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      },
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_cart",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "skuId": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "skuId",
+                  "quantity"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mall/checkout/quotes": {
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_checkout_quotes",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "addressId": {
+                    "type": "string"
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "skuId",
+                        "quantity"
+                      ],
+                      "properties": {
+                        "skuId": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 99
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "addressId",
+                  "items"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mall/policy": {
+      "get": {
+        "operationId": "MallController_get_api_v1_mall_policy",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      },
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_policy",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "shippingMinor": {
+                    "type": "integer"
+                  },
+                  "freeShippingThreshold": {
+                    "type": "integer"
+                  },
+                  "discountThreshold": {
+                    "type": "integer"
+                  },
+                  "discountMinor": {
+                    "type": "integer"
+                  },
+                  "version": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "shippingMinor",
+                  "freeShippingThreshold",
+                  "discountThreshold",
+                  "discountMinor",
+                  "version"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mall/orders": {
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_orders",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "quoteId": {
+                    "type": "string"
+                  },
+                  "requestKey": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "quoteId",
+                  "requestKey"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "MallController_get_api_v1_mall_orders",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/mall/orders/{id}": {
+      "get": {
+        "operationId": "MallController_get_api_v1_mall_orders_id",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/mall/orders/{id}/cancel": {
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_orders_id_cancel",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/mall/payment-config": {
+      "get": {
+        "operationId": "MallController_get_api_v1_mall_payment_config",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/mall/orders/{id}/payment": {
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_orders_id_payment",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/mall/orders/{id}/payment/{operation}": {
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_orders_id_payment_operation",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "operation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/mall/orders/{id}/shipment": {
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_orders_id_shipment",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "carrier": {
+                    "type": "string"
+                  },
+                  "trackingNo": {
+                    "type": "string"
+                  },
+                  "requestKey": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "carrier",
+                  "trackingNo",
+                  "requestKey"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mall/orders/{id}/received": {
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_orders_id_received",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/mall/operations/{kind}": {
+      "get": {
+        "operationId": "MallController_get_api_v1_mall_operations_kind",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/mall/payments/{id}/late-refund": {
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_payments_id_late_refund",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/mall/operations/{kind}/{id}/query": {
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_operations_kind_id_query",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/mall/payments/callback": {
+      "post": {
+        "operationId": "MallController_post_api_v1_mall_payments_callback",
+        "tags": [
+          "commerce"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Payment-Timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unix毫秒，允许五分钟偏差；HMAC-SHA256(timestamp + '.' + 原始JSON请求体)"
+          }
+        ],
+        "security": [
+          {
+            "paymentSignature": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "eventId",
+                  "merchantId",
+                  "paymentId",
+                  "amountMinor",
+                  "currency",
+                  "status",
+                  "providerId"
+                ],
+                "properties": {
+                  "eventId": {
+                    "type": "string"
+                  },
+                  "merchantId": {
+                    "type": "string"
+                  },
+                  "paymentId": {
+                    "type": "string"
+                  },
+                  "amountMinor": {
+                    "type": "integer"
+                  },
+                  "currency": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "providerId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{conversationId}/attachments": {
+      "post": {
+        "operationId": "AttachmentController_post_api_v1_conversations_conversationId_attachments",
+        "tags": [
+          "conversation"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{conversationId}/attachments/{id}": {
+      "get": {
+        "operationId": "AttachmentController_get_api_v1_conversations_conversationId_attachments_id",
+        "tags": [
+          "conversation"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/conversations": {
+      "get": {
+        "operationId": "ConversationController_get_api_v1_conversations",
+        "tags": [
+          "conversation"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      },
+      "post": {
+        "operationId": "ConversationController_post_api_v1_conversations",
+        "tags": [
+          "conversation"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}": {
+      "get": {
+        "operationId": "ConversationController_get_api_v1_conversations_id",
+        "tags": [
+          "conversation"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/conversations/{id}/messages": {
+      "post": {
+        "operationId": "ConversationController_post_api_v1_conversations_id_messages",
+        "tags": [
+          "conversation"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "string"
+                  },
+                  "clientMessageKey": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/operations/accounts": {
+      "post": {
+        "operationId": "AccountController_post_api_v1_operations_accounts",
+        "tags": [
+          "identity"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "displayName": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/csrf": {
+      "get": {
+        "operationId": "AuthController_get_api_v1_auth_csrf",
+        "tags": [
+          "identity"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": []
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "AuthController_post_api_v1_auth_login",
+        "tags": [
+          "identity"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "AuthController_get_api_v1_auth_me",
+        "tags": [
+          "identity"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/auth/shops": {
+      "get": {
+        "operationId": "AuthController_get_api_v1_auth_shops",
+        "tags": [
+          "identity"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/auth/shop": {
+      "post": {
+        "operationId": "AuthController_post_api_v1_auth_shop",
+        "tags": [
+          "identity"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "shopId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "AuthController_post_api_v1_auth_logout",
+        "tags": [
+          "identity"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/products": {
+      "get": {
+        "operationId": "CommerceService_get_api_v1_products",
+        "tags": [
+          "integration"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/orders": {
+      "get": {
+        "operationId": "CommerceService_get_api_v1_orders",
+        "tags": [
+          "integration"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "operationId": "CommerceService_get_api_v1_orders_id",
+        "tags": [
+          "integration"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/orders/{id}/logistics": {
+      "get": {
+        "operationId": "CommerceService_get_api_v1_orders_id_logistics",
+        "tags": [
+          "integration"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/knowledge/documents": {
+      "get": {
+        "operationId": "KnowledgeController_get_api_v1_knowledge_documents",
+        "tags": [
+          "knowledge"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      },
+      "post": {
+        "operationId": "KnowledgeController_post_api_v1_knowledge_documents",
+        "tags": [
+          "knowledge"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  },
+                  "visibility": {
+                    "type": "string"
+                  },
+                  "effectiveFrom": {
+                    "type": "integer"
+                  },
+                  "effectiveTo": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/knowledge/documents/upload": {
+      "post": {
+        "operationId": "KnowledgeController_post_api_v1_knowledge_documents_upload",
+        "tags": [
+          "knowledge"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/knowledge/documents/{id}/status": {
+      "post": {
+        "operationId": "KnowledgeController_post_api_v1_knowledge_documents_id_status",
+        "tags": [
+          "knowledge"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/knowledge/releases": {
+      "get": {
+        "operationId": "KnowledgeController_get_api_v1_knowledge_releases",
+        "tags": [
+          "knowledge"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      },
+      "post": {
+        "operationId": "KnowledgeController_post_api_v1_knowledge_releases",
+        "tags": [
+          "knowledge"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/knowledge/releases/{id}/activate": {
+      "post": {
+        "operationId": "KnowledgeController_post_api_v1_knowledge_releases_id_activate",
+        "tags": [
+          "knowledge"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expectedVersion": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/knowledge/search": {
+      "post": {
+        "operationId": "KnowledgeController_post_api_v1_knowledge_search",
+        "tags": [
+          "knowledge"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "OperationsController_get_api_v1_health",
+        "tags": [
+          "operations"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": []
+      }
+    },
+    "/api/v1/operations/overview": {
+      "get": {
+        "operationId": "OperationsController_get_api_v1_operations_overview",
+        "tags": [
+          "operations"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/agentops/runs": {
+      "get": {
+        "operationId": "OperationsController_get_api_v1_agentops_runs",
+        "tags": [
+          "operations"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/agentops/runs/{id}": {
+      "get": {
+        "operationId": "OperationsController_get_api_v1_agentops_runs_id",
+        "tags": [
+          "operations"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/operations/audit": {
+      "get": {
+        "operationId": "OperationsController_get_api_v1_operations_audit",
+        "tags": [
+          "operations"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/operations/staff/{id}": {
+      "post": {
+        "operationId": "OperationsController_post_api_v1_operations_staff_id",
+        "tags": [
+          "operations"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "capacity": {
+                    "type": "integer"
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quality/feedback": {
+      "get": {
+        "operationId": "QualityController_get_api_v1_quality_feedback",
+        "tags": [
+          "operations"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/quality/feedback/{id}/review": {
+      "post": {
+        "operationId": "QualityController_post_api_v1_quality_feedback_id_review",
+        "tags": [
+          "operations"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quality/feedback/{id}/knowledge-candidate": {
+      "post": {
+        "operationId": "QualityController_post_api_v1_quality_feedback_id_knowledge_candidate",
+        "tags": [
+          "operations"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quality/saved-replies": {
+      "post": {
+        "operationId": "QualityController_post_api_v1_quality_saved_replies",
+        "tags": [
+          "operations"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/{id}/handoffs": {
+      "post": {
+        "operationId": "WorkbenchController_post_api_v1_conversations_id_handoffs",
+        "tags": [
+          "workbench"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workbench/heartbeat": {
+      "post": {
+        "operationId": "WorkbenchController_post_api_v1_workbench_heartbeat",
+        "tags": [
+          "workbench"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/workbench/queue": {
+      "get": {
+        "operationId": "WorkbenchController_get_api_v1_workbench_queue",
+        "tags": [
+          "workbench"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/workbench/staff": {
+      "get": {
+        "operationId": "WorkbenchController_get_api_v1_workbench_staff",
+        "tags": [
+          "workbench"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/workbench/replies": {
+      "get": {
+        "operationId": "WorkbenchController_get_api_v1_workbench_replies",
+        "tags": [
+          "workbench"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/workbench/handoffs/{id}/claim": {
+      "post": {
+        "operationId": "WorkbenchController_post_api_v1_workbench_handoffs_id_claim",
+        "tags": [
+          "workbench"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/workbench/conversations/{id}/messages": {
+      "post": {
+        "operationId": "WorkbenchController_post_api_v1_workbench_conversations_id_messages",
+        "tags": [
+          "workbench"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workbench/conversations/{id}/mode": {
+      "post": {
+        "operationId": "WorkbenchController_post_api_v1_workbench_conversations_id_mode",
+        "tags": [
+          "workbench"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string"
+                  },
+                  "nextStaffId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tickets": {
+      "get": {
+        "operationId": "WorkbenchController_get_api_v1_tickets",
+        "tags": [
+          "workbench"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/tickets/{id}": {
+      "get": {
+        "operationId": "WorkbenchController_get_api_v1_tickets_id",
+        "tags": [
+          "workbench"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/tickets/{id}/transitions": {
+      "post": {
+        "operationId": "WorkbenchController_post_api_v1_tickets_id_transitions",
+        "tags": [
+          "workbench"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。返回当前主体授权范围内的 JSON 数据；事件接口返回 SSE。"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "权限不足或 CSRF 校验失败"
+          },
+          "404": {
+            "description": "资源不存在或无权访问"
+          },
+          "409": {
+            "description": "状态、版本或幂等内容冲突"
+          },
+          "429": {
+            "description": "调用、连接或预算限制"
+          },
+          "503": {
+            "description": "依赖或未验收的连接器不可用"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  },
+                  "internal": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "SUPPORT_SESSION"
+      },
+      "csrfHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-TOKEN"
+      },
+      "callbackSignature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Callback-Signature"
+      },
+      "paymentSignature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Payment-Signature"
+      }
+    }
+  }
+}

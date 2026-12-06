@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-02",
+  "version": "2.0.0",
+  "backend": {
+    "total": 22,
+    "suites": [
+      {
+        "suite": "cn.ecommerce.support.AnswerGuardTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report_sha256": "a35e51cdfcd83b787d71d74465c881657ef7ec8fda87a8b06771d938b229e69c"
+      },
+      {
+        "suite": "cn.ecommerce.support.ModelProtocolTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report_sha256": "cbdd8e15dc39269141f5ec9749c52f9c9f636e5b2ec1cde6365d8cd5df30d56e"
+      },
+      {
+        "suite": "cn.ecommerce.support.PlatformIntegrationTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report_sha256": "756c373eb4e65dea79b4110de536e26681a6cd084b6ad17695f4df3fe6d4ece7"
+      },
+      {
+        "suite": "cn.ecommerce.support.RecoveryConcurrencyTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report_sha256": "59c5725e528a157d0022901f7e449b1a21d2a0ad59b51c9d4ec507e55050b0e0"
+      },
+      {
+        "suite": "cn.ecommerce.support.RedisSessionTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report_sha256": "1e27288e2aa1f2918b3dfb6736b3fe06b40c2eca2142701faa190cad1eadb529"
+      }
+    ],
+    "business_database": "PostgreSQL 16 isolated support_verify; remaining suites isolated H2",
+    "redis": "Redis 7.4 real local container",
+    "milvus": "Milvus 2.6.3 real local container",
+    "model_evidence": "local OpenAI-compatible protocol stub; no live model quality claim"
+  },
+  "frontend": {
+    "unit_tests": 18,
+    "typecheck": "passed",
+    "production_build": "passed",
+    "chunks_over_500kb": 0
+  },
+  "deployment": {
+    "compose_config": "passed",
+    "nginx_static_build_and_java_proxy": "verified",
+    "complete_compose_image_build": "not_run"
+  },
+  "backup": {
+    "database": "isolated PostgreSQL support_verify to support_restore_verify",
+    "restored_successful_migrations": 3,
+    "restored_accounts": 6,
+    "scope": "database smoke only, excludes full business and object storage recovery"
+  },
+  "external_acceptance": {
+    "live_model_quality": "not_run",
+    "live_order_refund_logistics": "not_run",
+    "production_capacity": "not_run"
+  },
+  "browser": {
+    "engine": "Microsoft Edge headless",
+    "frontend": "production Vite build served by Nginx",
+    "backend": "Java sandbox with real Redis sessions",
+    "tests": 1,
+    "passed": 1,
+    "duration_seconds": 23.9,
+    "coverage": [
+      "buyer query",
+      "feedback submission and quality review visibility",
+      "handoff and staff reply",
+      "aftersale confirmation and review",
+      "sandbox completion",
+      "knowledge approval/release/retrieval",
+      "attachment upload",
+      "authorized shop switching"
+    ],
+    "limitations": "single scenario and desktop viewport; not production load or real commerce integration"
+  },
+  "ci": {
+    "workflow": ".github/workflows/java-platform.yml",
+    "local_review": "created",
+    "remote_run": "not_run"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "verifiedAt": "2026-12-03T23:15:10.774133+08:00",
+  "scope": "Java自有商城与现有Vue客服中台整合；参考芋道业务设计自行实现",
+  "backend": {
+    "total": 60,
+    "newThisIteration": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "name": "cn.ecommerce.support.AnswerGuardTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "cn.ecommerce.support.CommerceContractTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "cn.ecommerce.support.ItemAftersaleTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "cn.ecommerce.support.MallIntegrationTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "cn.ecommerce.support.MallPaymentProtocolTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "cn.ecommerce.support.ModelProtocolTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "cn.ecommerce.support.PlatformIntegrationTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "cn.ecommerce.support.RecoveryConcurrencyTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "cn.ecommerce.support.RedisSessionTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "cn.ecommerce.support.RerankProtocolTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "postgresqlSuites": {
+      "PlatformIntegrationTest": 14,
+      "ItemAftersaleTest": 7,
+      "MallIntegrationTest": 12
+    },
+    "isolatedMallDatabase": "support_verify_mall",
+    "flywayLatest": 7,
+    "fullRunLog": ".runtime/mall-final-regression.log",
+    "affectedFinalRun": {
+      "tests": 25,
+      "result": "PASS",
+      "log": ".runtime/mall-affected-final.log"
+    },
+    "note": "相同用例重复或跨数据库运行不累加；支付协议验证使用本地签名HTTP桩和隔离H2"
+  },
+  "frontend": {
+    "unitTests": 18,
+    "typecheck": "PASS",
+    "productionBuild": "PASS",
+    "openApiRoutes": 95,
+    "openApiBodyChecks": [
+      "商品创建",
+      "结算报价",
+      "计价规则"
+    ]
+  },
+  "browser": {
+    "engine": "Microsoft Edge via Playwright",
+    "test": "frontend/e2e/mall.spec.ts",
+    "result": "PASS",
+    "scenarioSeconds": 32.9,
+    "runnerSeconds": 36.5,
+    "baseUrl": "http://127.0.0.1:15175",
+    "log": ".runtime/mall-browser-final.log",
+    "orderId": "EC1796310539184792800",
+    "flow": [
+      "页面发布新商品和SKU",
+      "买家选规格加入购物车",
+      "新增地址与三件商品报价",
+      "创建新订单",
+      "明确沙箱支付",
+      "管理员原单发货",
+      "买家确认签收",
+      "订单号带入客服",
+      "按订单项部分退款",
+      "退回换货出库签收",
+      "补发出库签收",
+      "支付退款台账"
+    ],
+    "databaseAssertions": {
+      "status": "DELIVERED",
+      "paidMinor": 3003,
+      "refundedMinor": 1001,
+      "refundStatus": "PARTIAL",
+      "servicedQuantity": 3,
+      "skuInitialStock": 10,
+      "skuOnHand": 5,
+      "skuReserved": 0
+    },
+    "firstAttempt": "完整业务动作执行后台账断言误匹配隐藏标签页；修复定位后重新运行全部流程通过"
+  },
+  "deployment": {
+    "compose": "deploy/compose.yml",
+    "sourceBuild": "PASS",
+    "startup": "PASS",
+    "healthyServices": [
+      "backend",
+      "postgres",
+      "redis"
+    ],
+    "runningServices": [
+      "web"
+    ],
+    "backendImage": "sha256:5ba0e215509604b00738f5e450ade83a47db959764c63da5919790a628a078d3",
+    "webImage": "sha256:32c215e9670b4a002abab46b609e9df7b282cab37ff5362351dd5d1cd774cf15",
+    "logs": [
+      ".runtime/mall-compose-final-build.log",
+      ".runtime/mall-compose-final-up.log"
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "docs/images/java-mall-order.png",
+      "sha256": "67afaeda91a29f7b13ffd02a3dfe5f0b1898c86daad87912d8b936468c9737c3"
+    },
+    {
+      "path": "docs/images/java-mall-payments.png",
+      "sha256": "aec4214366ea0893e7887891d21f0aa4c0e890bd989b231630050754c553a76d"
+    }
+  ],
+  "boundaries": {
+    "paidModelCalls": false,
+    "realPaymentProviderVerified": false,
+    "realCarrierWebhookVerified": false,
+    "productionPilotVerified": false,
+    "paymentAdapter": "本地沙箱或实现约定签名协议的商户网关；未内置特定支付机构SDK",
+    "fulfillment": "管理员发货记录与买家确认签收，非承运商回调证明",
+    "legacyInventory": "无SKU的历史订单保留旧商品库存兼容分支",
+    "currency": "CNY",
+    "shipping": "固定店铺运费及满额免邮",
+    "excludedCommerceFeatures": [
+      "秒杀",
+      "供应链采购",
+      "分批发货",
+      "复杂优惠券组合",
+      "跨境税务"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+name: ecommerce-support-java
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: support
+      POSTGRES_USER: support
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?请设置 DATABASE_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U support -d support"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+  redis:
+    image: redis:7.4-alpine
+    command: [redis-server, --appendonly, 'yes', --requirepass, '${REDIS_PASSWORD:?请设置 REDIS_PASSWORD}']
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: [CMD-SHELL, "redis-cli ping | grep PONG"]
+      interval: 5s
+      retries: 10
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    restart: unless-stopped
+  backend:
+    build:
+      context: ../backend
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-sandbox}
+      DATABASE_URL: jdbc:postgresql://postgres:5432/support
+      DATABASE_USER: support
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      REDIS_ENABLED: 'true'
+      SANDBOX_PASSWORD: ${SANDBOX_PASSWORD:?请设置 SANDBOX_PASSWORD}
+      MODEL_ENABLED: ${MODEL_ENABLED:-false}
+      MODEL_BASE_URL: ${MODEL_BASE_URL:-https://api.openai.com/v1}
+      MODEL_API_KEY: ${MODEL_API_KEY:-}
+      MODEL_NAME: ${MODEL_NAME:-}
+      KNOWLEDGE_MODE: ${KNOWLEDGE_MODE:-local}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-1024}
+      MILVUS_URI: ${MILVUS_URI:-http://milvus:19530}
+      MILVUS_TOKEN: ${MILVUS_TOKEN:-}
+      COMMERCE_MODE: ${COMMERCE_MODE:-local}
+      COMMERCE_BASE_URL: ${COMMERCE_BASE_URL:-}
+      COMMERCE_TOKEN: ${COMMERCE_TOKEN:-}
+      PAYMENT_MODE: ${PAYMENT_MODE:-sandbox}
+      PAYMENT_BASE_URL: ${PAYMENT_BASE_URL:-}
+      PAYMENT_MERCHANT_ID: ${PAYMENT_MERCHANT_ID:-}
+      PAYMENT_SECRET: ${PAYMENT_SECRET:-}
+      CALLBACK_SECRET: ${CALLBACK_SECRET:-}
+      RERANK_ENABLED: ${RERANK_ENABLED:-false}
+      RERANK_URL: ${RERANK_URL:-}
+      RERANK_API_KEY: ${RERANK_API_KEY:-}
+      RERANK_MODEL: ${RERANK_MODEL:-}
+      RERANK_FORMAT: ${RERANK_FORMAT:-standard}
+      RERANK_MINIMUM_SCORE: ${RERANK_MINIMUM_SCORE:-0}
+      RERANK_FAIL_OPEN: ${RERANK_FAIL_OPEN:-true}
+      BOOTSTRAP_ADMIN_USERNAME: ${BOOTSTRAP_ADMIN_USERNAME:-}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - documents:/app/data
+    healthcheck:
+      test: [CMD, java, -cp, /app, Healthcheck]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    restart: unless-stopped
+  web:
+    build:
+      context: ../frontend
+    ports:
+      - '127.0.0.1:${WEB_PORT:-8088}:80'
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  postgres_data:
+  redis_data:
+  documents:

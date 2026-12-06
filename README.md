@@ -1,132 +1,73 @@
-# 🛒 电商多智能体客服中台
+# 电商多智能体客服中台
 
-# E-Commerce Multi-Agent Intelligent Customer Service Platform
+Vue 3 + TypeScript + Java 21 + Spring Boot 4.1 + Spring AI 2.0 的全栈客服应用，提供买家服务入口、人工客服工作台和运营管理端。
 
-基于 **LangGraph** 和 **Model Context Protocol (MCP)** 构建的电商多智能体客服中台验证项目。采用层级化多智能体架构（Gateway-Manager-SubAgents），覆盖在线咨询、知识检索、人工转接和对话洞察驱动的知识运营闭环。
+核心流程：**咨询与业务查询 → 人工接待 → 售后草案 → 买家确认 → 商家审核 → 执行命令 → 回调与对账**。
 
-本项目用于验证企业级 AI 应用的关键设计，不宣称已承载真实生产流量。当前已实现能力与后续演进边界以 [企业级设计基线](docs/ENTERPRISE_PROJECT_DESIGN.md) 为准。
+已扩展自有 Java 商城：**商品/SKU → 购物车与地址 → 服务端报价 → 下单预占 → 支付 → 原单发货签收 → 客服售后**。运行方式、商户支付网关契约和验证边界见 [商城实现手册](docs/JAVA_MALL_IMPLEMENTATION.md)。
 
----
+当前默认采用业务沙箱运行，不产生真实资金动作。对话模型和 Milvus 可以通过独立配置启用；本地确定性回归、真实组件集成、真实模型质量及外部交易验收分别记录。
 
-## 🌟 核心特性 (Key Features)
+## 快速启动
 
-* **🧠 层级化智能体架构**:
-  * **Gateway Agent**: 流量入口，负责会话管理、历史消息摘要及路由。
-  * **Manager Agent**: 业务总控，负责意图识别、任务拆解及子智能体调度。
-  * **Domain Sub-Agents**: 专职子智能体（Order Agent, Product Agent），专注于特定领域业务。
-* **🔌 MCP (Model Context Protocol) 集成**:
-  * 采用标准化 MCP 协议连接 SQLite 数据库，实现工具调用的解耦与标准化。
-  * 支持透明化的上下文注入（如自动注入 `user_id`）。
-* **📚 RAG 知识检索增强**:
-  * 支持多格式文档加载（.docx, .md, .txt）。
-  * 生产后端使用 Milvus 统一混合检索，结合稠密向量、BM25 稀疏向量和 Reranker 实现政策、SOP 及常见问题召回。
-* **⚡ 全异步高性能架构**:
-  * 基于 FastAPI + Asyncio 实现全链路异步处理。
-  * 集成 AsyncRedisSaver 实现分布式状态持久化。
-* **🛠️ 强大的中间件机制**:
-  * **Summarization**: 自动长对话摘要，优化 Context 窗口。
-  * **Self-Healing**: 具备工具调用异常检测与自动修复机制。
+需要 Java 21、Maven 3.8.8+、Node.js 22+。本次工作区已准备独立 Java 21 工具链，启动脚本会自动优先使用。
 
-## 🏗️ 技术栈 (Tech Stack)
+在项目根目录启动后端：
 
-* **核心框架**: [LangChain](https://www.langchain.com/), [LangGraph](https://langchain-ai.github.io/langgraph/), DeepAgents (Custom Wrapper)
-* **工具协议**: [Model Context Protocol (MCP)](https://modelcontextprotocol.io/)
-* **API 服务**: FastAPI, Uvicorn
-* **持久化 & 缓存**: Redis (AsyncCheckpoint), SQLite (Mock 业务数据)
-* **RAG & 向量库**: Milvus、BM25、BGE Reranker
-* **大语言模型**:
-  * 通过环境变量配置 OpenAI 兼容模型服务，当前默认配置为 DashScope/Qwen 系列。
-
-## 📂 项目结构 (Directory Structure)
-
-```text
-Multi_Agents/
-├── agents/                 # 智能体核心逻辑
-│   ├── gateway_agent.py    # 网关智能体 (入口、摘要、中间件组装)
-│   ├── manager_agent.py    # 经理智能体 (中枢调度、RAG 调用)
-│   ├── order_agent.py      # 订单智能体 (MCP工具调用)
-│   ├── product_agent.py    # 商品智能体 (MCP工具调用)
-│   ├── logistics_agent.py  # 物流智能体 (MCP工具调用)
-│   ├── coupon_agent.py     # 优惠券智能体 (MCP工具调用)
-│   ├── human_handoff.py    # 人工转接工单流程
-│   ├── cache_layer.py      # 语义缓存
-│   ├── mcp_wrapper.py      # MCP 工具包装器 (User_ID 注入)
-│   ├── model.py            # 模型配置 (LLM、Embedding)
-│   └── RAG_tool.py         # RAG 检索工具实现
-├── data/                   # 匿名演示数据与数据库初始化脚本
-│   ├── order_table.xlsx    # 演示订单数据
-│   └── create_db.py        # SQLite Mock 数据库初始化脚本
-├── Mcpserver/              # MCP 服务端实现
-│   ├── order_mcp.py        # 订单数据 MCP Server
-│   └── product_mcp.py      # 商品数据 MCP Server
-├── RAG_data/               # 匿名知识库样例与索引构建脚本
-├── evaluation/             # 离线评测集与评测脚本
-├── migrations/             # PostgreSQL/Alembic 数据迁移
-├── prompts/                # Prompt 版本与实验配置
-├── service/                # FastAPI 服务、鉴权与业务工作流
-├── tests/                  # 核心流程自动化测试
-├── html/                   # 前端演示界面
-├── run.sh                  # 启动脚本
-└── .env.example            # 无真实凭据的配置模板
+```powershell
+.\scripts\backend.ps1 -Action run
 ```
 
-## 🚀 快速开始 (Getting Started)
+默认 API 为 `http://127.0.0.1:8080`，本地数据保存在 `backend/data/`。首次初始化的沙箱账号为 `buyer`、`buyer2`、`support`、`support2`、`admin`、`outsider`；未配置密码时，随机密码只写入 `backend/data/sandbox-access.txt`，不写入日志或源码。
 
-### 1. 环境准备
+另开终端启动前端：
 
-确保已安装 Python 3.10+ 和 Redis 服务。
-
-```bash
-git clone https://github.com/您的用户名/您的仓库名.git
-pip install -r requirements.txt
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
 ```
 
-### 2. 配置环境变量
+访问 `http://localhost:5173`。买家进入在线客服，员工进入服务总览。默认无需启动旧 Python 服务、Redis 或 Milvus。
 
-复制配置模板，并在本地 `.env` 中填写真实值：
+## 主要能力
 
-```bash
-cp .env.example .env
+- Vue 买家商城、商品详情和SKU、地址购物车、满减/运费报价、订单与收银台；管理员商品库存、原单履约、支付退款台账。
+- Java 多SKU订单快照、库存预占与流水、支付沙箱/签名HTTP商户网关、通知去重、超时查询、异常到账退款与既有售后联动。
+- 多租户、店铺成员关系、店铺切换，服务端资源授权与 CSRF 防护。
+- 独立会话、消息去重、持久运行状态、SSE 游标恢复和附件授权下载。
+- 商品与售后有界 Agent、只读查询快捷路径、工具许可、调用预算、使用量记录。
+- 人工队列、并发抢单、接待容量、交接信息、人工回复、转派与 AI 输出隔离。
+- 售后资格和金额预检、持久草案、版本确认、人工审核、退件核验、幂等命令及对账。
+- 订单项数量与金额预留、部分退款余数分摊、换货／补发出库与买家签收，Vue 页面完整操作。
+- HTTP 订单／商品／物流／售后报价与执行适配，结果不明查询、租约、退避与人工对账。
+- 知识上传、审核、可见范围、发布切换、立即撤回、引用和检索验证。
+- 运行追溯、反馈复核、规则契约报告、服务总览和 Prometheus 指标。
+- PostgreSQL/Flyway；可选 Redis 配额与共享会话；可选 Milvus Dense + 原生 BM25 + RRF。
+- 标准与 DashScope 精排协议、真实供应商流增量转发和终态校验；独立固定集评测工具默认离线、不调用付费模型。
+
+## 验证
+
+```powershell
+.\scripts\backend.ps1 -Action test
+cd frontend
+npm.cmd test
+npm.cmd run build
 ```
 
-`.env` 已加入忽略规则；请勿提交真实密钥、令牌或生产连接信息。
+真实 Redis/Milvus 测试通过环境变量显式启用。浏览器验收使用独立测试应用和 Edge，命令及环境见运行手册。
 
-### 3. 初始化数据 (首次运行必须)
+## 文档
 
-初始化业务数据库：
+- [Java 全栈运行与验收手册](docs/JAVA_PLATFORM.md)
+- [实现与验证能力台账](docs/JAVA_CAPABILITY_LEDGER.md)
+- [交易连接器契约与试点验收](docs/COMMERCE_INTEGRATION.md)
+- [固定集模型评测工具](docs/MODEL_EVALUATION.md)
+- [AgentServe 参考审查与吸收方式](docs/AGENTSERVE_REFERENCE_REVIEW.md)
+- [Java 商城主参考：芋道选型与落地设计](docs/JAVA_MALL_REFERENCE_DESIGN.md)
+- [Vue＋Java 全栈优化方案](docs/电商多智能体客服中台_VueJava全栈落地优化方案.md)
+- [OpenAPI 契约](contracts/openapi.yaml)
+- [部署配置](deploy/compose.yml)
+- [旧 Python 原型说明](docs/PYTHON_PROTOTYPE.md)
 
-```bash
-python data/create_db.py
-```
-
-如需重建 RAG 向量索引（可选）：
-
-```bash
-python RAG_data/create_data.py
-```
-
-### 4. 启动服务
-
-```bash
-# 在项目根目录运行
-python service/main.py
-```
-
-服务默认访问地址为 `http://localhost:8000/html/index.html`。
-
-### 5. 使用 Docker 部署
-
-```bash
-docker compose -f docker-compose.yml -f docker-compose.production.yml up --build
-```
-
-服务默认运行在 `http://localhost:8000/html/index.html`。
-
-
-## 📚 设计文档
-
-- [系统架构](docs/ARCHITECTURE.md)
-- [企业级设计基线](docs/ENTERPRISE_PROJECT_DESIGN.md)
-- [RAG 检索设计](docs/RAG_DESIGN.md)
-- [生产化能力与部署边界](docs/PRODUCTION_CAPABILITIES.md)
-- [API 说明](docs/API.md)
+旧 `agents/`、`service/`、`Mcpserver/`、`tests/`、`RAG_data/` 和原始评测文件仍保留用于迁移对照。旧架构文档、历史数字和报告不自动代表 Java 版本结果。
