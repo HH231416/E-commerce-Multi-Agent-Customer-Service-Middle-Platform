@@ -28,7 +28,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-访问 `http://localhost:5173`。买家进入在线客服，员工进入服务总览。默认无需启动旧 Python 服务、Redis 或 Milvus。
+访问 `http://localhost:5173`。买家进入在线客服，员工进入服务总览。默认无需启动 Redis 或 Milvus。
 
 ## 主要能力
 
@@ -68,6 +68,3 @@ npm.cmd run build
 - [Vue＋Java 全栈优化方案](docs/电商多智能体客服中台_VueJava全栈落地优化方案.md)
 - [OpenAPI 契约](contracts/openapi.yaml)
 - [部署配置](deploy/compose.yml)
-- [旧 Python 原型说明](docs/PYTHON_PROTOTYPE.md)
-
-旧 `agents/`、`service/`、`Mcpserver/`、`tests/`、`RAG_data/` 和原始评测文件仍保留用于迁移对照。旧架构文档、历史数字和报告不自动代表 Java 版本结果。

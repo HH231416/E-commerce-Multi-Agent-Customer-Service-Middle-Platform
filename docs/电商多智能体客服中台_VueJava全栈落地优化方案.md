@@ -758,15 +758,10 @@ docs/                   设计、能力台账、操作与验收材料
 
 ### 20.1 当前项目
 
-- `AGENTS.md`：项目业务落地、设计与数字口径、运行环境及面试表达规范。
-- `README.md`、`docs/ARCHITECTURE.md`、`docs/ENTERPRISE_PROJECT_DESIGN.md`、`docs/PRODUCTION_CAPABILITIES.md`：当前设计、目标与生产边界。
-- `项目完整交接文档_电商多智能体客服中台.md`、`电商多智能体客服中台（改良版）.md`：原型实现与待补齐设计的细分说明。
-- `frontend/src/router.ts`、`frontend/src/views/ChatView.vue`、`frontend/src/composables/useChat.ts`、`frontend/src/types.ts`：当前前端界面、会话及流式事件模型。
-- `service/main.py:245`、`service/main.py:501`：会话标识与当前退款确认请求结构。
-- `agents/manager_agent.py:33`、`:102`、`:142`、`:166`、`:238`：计划、并行收集、同步 Policy 分支及自由文本汇总。
-- `service/ticket_store.py:18`、`:34`、`:48`：现有转人工风险标签与分流逻辑。
-- `agents/rag_milvus.py:216`、`:259`、`:380`：检索接口、输出字段及当前 Milvus Schema。
-- `service/order_workflow.py`、`service/refund_command.py`：本地退款原型和生产业务接口适配边界。
+- `README.md`：当前运行入口与能力概览。
+- `docs/JAVA_PLATFORM.md`、`docs/JAVA_CAPABILITY_LEDGER.md`、`docs/JAVA_MALL_IMPLEMENTATION.md`：当前实现、能力台账与商城验证边界。
+- `contracts/openapi.yaml`：当前对外契约。
+- `backend/src/main/java/cn/ecommerce/support/`、`frontend/src/platform/`：当前后端与平台端实现。
 
 ### 20.2 外部项目固定快照
 

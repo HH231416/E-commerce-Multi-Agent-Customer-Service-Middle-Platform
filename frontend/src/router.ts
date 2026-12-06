@@ -87,23 +87,12 @@ const router = createRouter({
         },
       ],
     },
-    {
-      path: "/legacy/login",
-      component: () => import("./views/LoginView.vue"),
-      meta: { public: true, legacy: true },
-    },
-    {
-      path: "/legacy/chat",
-      component: () => import("./views/ChatView.vue"),
-      meta: { public: true, legacy: true },
-    },
     { path: "/chat", redirect: "/service" },
     { path: "/:pathMatch(.*)*", redirect: "/" },
   ],
 });
 
 router.beforeEach(async (to) => {
-  if (to.meta.legacy) return true;
   const platform = usePlatform();
   await platform.restore();
   if (!platform.actor) return to.meta.public ? true : "/login";
